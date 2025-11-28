@@ -91,7 +91,7 @@ trait TraitRuleString
             }
 
             if (!empty($rule) && array_key_exists($rule, $arrayDdd)) {
-                if (in_array($value, $arrayDdd[$rule])) {
+                if (in_array($value, is_array($arrayDdd[$rule]) ? $arrayDdd[$rule] : [])) {
                     return;
                 }
                 $this->errors[$field] = !empty($message) ? $message : 'O campo ' . $field .

@@ -80,6 +80,11 @@
             "name": "Thales Santos",
             "email": "thales_sblue@hotmail.com",
             "role": "Developer"
+        },
+        {
+            "name": "Gabriel de Marchi",
+            "email": "marchigabriel07@hotmail.com",
+            "role": "Developer"
         }
     ],
     "support": {

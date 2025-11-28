@@ -73,7 +73,7 @@ class Arrays
     public static function convertArrayToXml(array $array, object &$xml): void
     {
         foreach ($array as $key => $value) {
-            if (is_numeric($key)) {
+            if (is_numeric($key) && is_array($value) && !empty($value['@attr'])) {
                 $key = $value['@attr'];
             }
             if (is_array($value)) {
@@ -82,7 +82,7 @@ class Arrays
 
                 self::convertArrayToXml($value, $subnode);
             } else {
-                $xml->addChild("$key", strtoupper(htmlspecialchars("$value")));
+                $xml->addChild(strval($key), strtoupper(htmlspecialchars(strval($value))));
             }
         }
     }

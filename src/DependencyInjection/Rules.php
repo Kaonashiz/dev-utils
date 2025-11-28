@@ -39,7 +39,7 @@ class Rules
     private function validateHandleErrorsInArray(array $errorList = [], string $field = ''): void
     {
         if (!empty($errorList)) {
-            if (array_key_exists($field, $this->errors)) {
+            if (array_key_exists($field, $this->errors) && is_array($this->errors[$field])) {
                 foreach ($errorList as $error) {
                     array_push($this->errors[$field], $error);
                 }
@@ -77,15 +77,15 @@ class Rules
             'Windows-1254',
         ];
         $charsetType = mb_detect_encoding($string);
-        foreach ($enclist as $item) {
-            $converted = iconv($item, $item . '//IGNORE', $string);
+        foreach (is_array($enclist) ? $enclist : [] as $item) {
+            $converted = iconv(strval($item), strval($item) . '//IGNORE', $string);
             if (sha1(strval($converted)) == sha1(strval($string))) {
                 $charsetType = $item;
                 break;
             }
         }
-        if (strtoupper(trim($charsetType)) != strtoupper(trim($convert))) {
-            return ($bom ? $bomchar : '') . iconv($charsetType, $convert . '//TRANSLIT', $string);
+        if (strtoupper(trim(strval($charsetType))) != strtoupper(trim($convert))) {
+            return ($bom ? $bomchar : '') . iconv(strval($charsetType), $convert . '//TRANSLIT', $string);
         }
         return ($bom ? $bomchar : '') . $string;
     }
@@ -200,7 +200,7 @@ class Rules
         foreach ($rules as $key => $val) {
             //se for um objeto no primeiro nivel, valida recurssivo
             if ((array_key_exists($key, $data) && is_array($data[$key])) && is_array($val)) {
-                $this->validateSubLevelData($data[$key], $rules[$key]);
+                $this->validateSubLevelData($data[$key], is_array($rules[$key]) ? $rules[$key] : []);
             }
             //valida campos filhos required, porém não existe no array de dados
             if (empty($data) && is_array($val) && (strpos(trim(strtolower(strval(json_encode($val)))), 'required'))) {

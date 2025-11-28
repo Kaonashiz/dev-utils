@@ -72,24 +72,24 @@ class StrfTime
             '%a' => $intlFormatter,
             '%A' => $intlFormatter,
             '%d' => 'd',
-            '%e' => function ($timestamp) {
-                return sprintf('% 2u', $timestamp->format('j'));
+            '%e' => function (DateTimeInterface $timestamp) {
+                return sprintf('% 2u', intval($timestamp->format('j')));
             },
-            '%j' => function ($timestamp) {
+            '%j' => function (DateTimeInterface $timestamp) {
                 // Day number in year, 001 to 366
-                return sprintf('%03d', $timestamp->format('z') + 1);
+                return sprintf('%03d', intval($timestamp->format('z')) + 1);
             },
             '%u' => 'N',
             '%w' => 'w',
 
             // Week
-            '%U' => function ($timestamp) {
+            '%U' => function (DateTimeInterface $timestamp) {
                 // Number of weeks between date and first Sunday of year
                 $day = new DateTime(sprintf('%d-01 Sunday', $timestamp->format('Y')));
                 return sprintf('%02u', 1 + ($timestamp->format('z') - $day->format('z')) / 7);
             },
             '%V' => 'W',
-            '%W' => function ($timestamp) {
+            '%W' => function (DateTimeInterface $timestamp) {
                 // Number of weeks between date and first Monday of year
                 $day = new DateTime(sprintf('%d-01 Monday', $timestamp->format('Y')));
                 return sprintf('%02u', 1 + ($timestamp->format('z') - $day->format('z')) / 7);
@@ -102,12 +102,12 @@ class StrfTime
             '%m' => 'm',
 
             // Year
-            '%C' => function ($timestamp) {
+            '%C' => function (DateTimeInterface $timestamp) {
                 // Century (-1): 19 for 20th century
                 return floor($timestamp->format('Y') / 100);
             },
-            '%g' => function ($timestamp) {
-                return substr($timestamp->format('o'), -2);
+            '%g' => function (DateTimeInterface $timestamp) {
+                return substr(strval($timestamp->format('o')), -2);
             },
             '%G' => 'o',
             '%y' => 'y',
@@ -115,11 +115,11 @@ class StrfTime
 
             // Time
             '%H' => 'H',
-            '%k' => function ($timestamp) {
+            '%k' => function (DateTimeInterface $timestamp) {
                 return sprintf('% 2u', $timestamp->format('G'));
             },
             '%I' => 'h',
-            '%l' => function ($timestamp) {
+            '%l' => function (DateTimeInterface $timestamp) {
                 return sprintf('% 2u', $timestamp->format('g'));
             },
             '%M' => 'i',

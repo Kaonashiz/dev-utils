@@ -60,7 +60,7 @@ class Format extends FormatAux
     {
         $error = [];
         foreach ($rules as $key => $value) {
-            $arrRules = explode('|', $value);
+            $arrRules = explode('|', strval($value));
             $type = parent::returnTypeToConvert($arrRules);
             if (in_array('convert', $arrRules) && !empty($type)) {
                 try {
@@ -68,7 +68,7 @@ class Format extends FormatAux
                         $data[$key] = parent::executeConvert($type, $data[$key]);
                     }
                 } catch (Exception) {
-                    $error[] = "falhar ao tentar converter {$data[$key]} para $type";
+                    $error[] = "falhar ao tentar converter " . strval($data[$key]) . " para $type";
                 }
             }
         }
@@ -200,7 +200,7 @@ class Format extends FormatAux
             if (isset($value) && is_array($value)) {
                 return count($value) > 0 ? $value : null;
             }
-            return (isset($value) && empty(trim($value))
+            return (isset($value) && empty(trim(strval($value)))
                 && $value !== $exception || $value === 'null') ? null : $value;
         }, $array);
     }
@@ -209,7 +209,7 @@ class Format extends FormatAux
     {
         $str = str_replace(' ', '', $str);
         for ($i = 0; $i < strlen($str); $i++) {
-            $mask[strpos($mask, "#")] = $str[$i];
+            $mask[strpos(strval($mask), "#")] = $str[$i];
         }
         return gettype($mask) === 'string' ? strval($mask) : '';
     }
@@ -340,7 +340,7 @@ class Format extends FormatAux
             }
             if (isset($file['name'])) {
                 foreach ($file['name'] as $key => $name) {
-                    $name = self::formatFileName($name);
+                    $name = self::formatFileName(strval($name));
                     $params = [
                         'name'     => $name,
                         'type'     => $file['type'][$key],
@@ -372,7 +372,7 @@ class Format extends FormatAux
         $binario = [];
         foreach ($characters as $character) {
             $data = unpack('H*', $character) ?: [];
-            $binario[] = base_convert($data[1], 16, 2);
+            $binario[] = base_convert(strval($data[1]), 16, 2);
         }
         return implode(' ', $binario);
     }

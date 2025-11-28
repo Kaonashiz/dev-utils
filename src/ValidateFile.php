@@ -45,12 +45,14 @@ class ValidateFile
         ];
 
         $arrayFileError = [];
-        foreach ($file['error'] as $key => $codeError) {
-            if (($codeError > 0) && (array_key_exists($codeError, $phpFileErrors))) {
-                $nameFile = empty($file['name'][$key]) ? '' : '[' . $file['name'][$key] . '] - ';
-                $message = (!empty($message)) ? $nameFile . $message : $nameFile . $phpFileErrors[$codeError];
+        if (!empty($file['error']) && is_array($file['error'])) {
+            foreach ($file['error'] as $key => $codeError) {
+                if (($codeError > 0) && (array_key_exists(strval($codeError), $phpFileErrors))) {
+                    $nameFile = empty($file['name'][$key]) ? '' : '[' . strval($file['name'][$key]) . '] - ';
+                    $message = (!empty($message)) ? $nameFile . $message : $nameFile . $phpFileErrors[strval($codeError)];
 
-                array_push($arrayFileError, $message);
+                    array_push($arrayFileError, $message);
+                }
             }
         }
         return $arrayFileError;
@@ -66,12 +68,14 @@ class ValidateFile
         if (self::validateFileCount($file) > 0) {
             self::validateFileTransformSingleToMultiple($file);
 
-            foreach ($file['size'] as $key => $size) {
-                if ($size > $rule) {
-                    $msgMaxSize = 'O arquivo ' . $file['name'][$key] . ' deve conter, no máximo ' . $rule . ' bytes!';
-                    $msgMaxSize = (!empty($message)) ? $message : $msgMaxSize;
+            if (!empty($file['size']) && is_array($file['size'])) {
+                foreach ($file['size'] as $key => $size) {
+                    if ($size > $rule) {
+                        $msgMaxSize = 'O arquivo ' . strval($file['name'][$key]) . ' deve conter, no máximo ' . $rule . ' bytes!';
+                        $msgMaxSize = (!empty($message)) ? $message : $msgMaxSize;
 
-                    array_push($arrayFileError, $msgMaxSize);
+                        array_push($arrayFileError, $msgMaxSize);
+                    }
                 }
             }
         }
@@ -89,13 +93,15 @@ class ValidateFile
         if (self::validateFileCount($file) > 0) {
             self::validateFileTransformSingleToMultiple($file);
 
-            foreach ($file['tmp_name'] as $tmpName) {
-                list($width) = getimagesize($tmpName) ?: [0];
+            if (!empty($file['tmp_name']) && is_array($file['tmp_name'])) {
+                foreach ($file['tmp_name'] as $tmpName) {
+                    list($width) = getimagesize(strval($tmpName)) ?: [0];
 
-                if ($width > 0 && $width < $rule) {
-                    $msgMinWidth = "O campo $field não pode ser menor que $rule pexels de comprimento!";
-                    $msgMinWidth = (!empty($message)) ? $message : $msgMinWidth;
-                    array_push($arrayFileError, $msgMinWidth);
+                    if ($width > 0 && $width < $rule) {
+                        $msgMinWidth = "O campo $field não pode ser menor que $rule pexels de comprimento!";
+                        $msgMinWidth = (!empty($message)) ? $message : $msgMinWidth;
+                        array_push($arrayFileError, $msgMinWidth);
+                    }
                 }
             }
         }
@@ -113,13 +119,15 @@ class ValidateFile
         if (self::validateFileCount($file) > 0) {
             self::validateFileTransformSingleToMultiple($file);
 
-            foreach ($file['tmp_name'] as $tmpName) {
-                list(, $height) = getimagesize($tmpName) ?: [0, 0];
+            if (!empty($file['tmp_name']) && is_array($file['tmp_name'])) {
+                foreach ($file['tmp_name'] as $tmpName) {
+                    list(, $height) = getimagesize(strval($tmpName)) ?: [0, 0];
 
-                if ($height > 0 && $height < $rule) {
-                    $msgMinHeight = "O campo $field não pode ser menor que $rule pexels de altura!";
-                    $msgMinHeight = (!empty($message)) ? $message : $msgMinHeight;
-                    array_push($arrayFileError, $msgMinHeight);
+                    if ($height > 0 && $height < $rule) {
+                        $msgMinHeight = "O campo $field não pode ser menor que $rule pexels de altura!";
+                        $msgMinHeight = (!empty($message)) ? $message : $msgMinHeight;
+                        array_push($arrayFileError, $msgMinHeight);
+                    }
                 }
             }
         }
@@ -137,13 +145,15 @@ class ValidateFile
         if (self::validateFileCount($file) > 0) {
             self::validateFileTransformSingleToMultiple($file);
 
-            foreach ($file['tmp_name'] as $tmpName) {
-                list($width) = getimagesize($tmpName) ?: [0];
+            if (!empty($file['tmp_name']) && is_array($file['tmp_name'])) {
+                foreach ($file['tmp_name'] as $tmpName) {
+                    list($width) = getimagesize(strval($tmpName)) ?: [0];
 
-                if ($width > 0 && $width > $rule) {
-                    $msgMaxWidth = "O campo $field não pode ser maior que $rule pexels de comprimento!";
-                    $msgMaxWidth = (!empty($message)) ? $message : $msgMaxWidth;
-                    array_push($arrayFileError, $msgMaxWidth);
+                    if ($width > 0 && $width > $rule) {
+                        $msgMaxWidth = "O campo $field não pode ser maior que $rule pexels de comprimento!";
+                        $msgMaxWidth = (!empty($message)) ? $message : $msgMaxWidth;
+                        array_push($arrayFileError, $msgMaxWidth);
+                    }
                 }
             }
         }
@@ -161,13 +171,15 @@ class ValidateFile
         if (self::validateFileCount($file) > 0) {
             self::validateFileTransformSingleToMultiple($file);
 
-            foreach ($file['tmp_name'] as $tmpName) {
-                list(, $height) = getimagesize($tmpName) ?: [0, 0];
+            if (!empty($file['tmp_name']) && is_array($file['tmp_name'])) {
+                foreach ($file['tmp_name'] as $tmpName) {
+                    list(, $height) = getimagesize(strval($tmpName)) ?: [0, 0];
 
-                if ($height > 0 && $height > $rule) {
-                    $msgMaxHeight = "O campo $field não pode ser maior que $rule pexels de altura!";
-                    $msgMaxHeight = (!empty($message)) ? $message : $msgMaxHeight;
-                    array_push($arrayFileError, $msgMaxHeight);
+                    if ($height > 0 && $height > $rule) {
+                        $msgMaxHeight = "O campo $field não pode ser maior que $rule pexels de altura!";
+                        $msgMaxHeight = (!empty($message)) ? $message : $msgMaxHeight;
+                        array_push($arrayFileError, $msgMaxHeight);
+                    }
                 }
             }
         }
@@ -184,12 +196,18 @@ class ValidateFile
         if (self::validateFileCount($file) > 0) {
             self::validateFileTransformSingleToMultiple($file);
 
-            foreach ($file['size'] as $key => $size) {
-                if ($size < $rule) {
-                    $msgMinSize = 'O arquivo ' . $file['name'][$key] . ' deve conter, no máximo ' . $rule . ' bytes!';
-                    $msgMinSize = (!empty($message)) ? $message : $msgMinSize;
+            if (!empty($file['size']) && is_array($file['size'])) {
+                foreach ($file['size'] as $key => $size) {
+                    if ($size < $rule) {
+                        if (!empty($file['name']) && is_array($file['name']) && !empty($file['name'][$key])) {
+                            $msgMinSize = 'O arquivo ' . strval($file['name'][$key]) . ' deve conter, no mínimo ' . $rule . ' bytes!';
+                        } else {
+                            $msgMinSize = 'O arquivo deve conter, no mínimo ' . $rule . ' bytes!';
+                        }
+                        $msgMinSize = (!empty($message)) ? $message : $msgMinSize;
 
-                    array_push($arrayFileError, $msgMinSize);
+                        array_push($arrayFileError, $msgMinSize);
+                    }
                 }
             }
         }
@@ -203,11 +221,13 @@ class ValidateFile
         if (self::validateFileCount($file) > 0) {
             self::validateFileTransformSingleToMultiple($file);
 
-            foreach ($file['name'] as $key => $fileName) {
-                $noSpecialCharacter = Format::removeSpecialCharacters($fileName) ?? '';
-                $file['name'][$key] = explode('.', strtolower(trim(
-                    str_replace(' ', '', $noSpecialCharacter)
-                )));
+            if (!empty($file['name']) && is_array($file['name'])) {
+                foreach ($file['name'] as $key => $fileName) {
+                    $noSpecialCharacter = Format::removeSpecialCharacters(strval($fileName)) ?? '';
+                    $file['name'][$key] = explode('.', strtolower(trim(
+                        str_replace(' ', '', $noSpecialCharacter)
+                    )));
+                }
             }
         }
         return $arrayFileError;
@@ -223,21 +243,22 @@ class ValidateFile
         if (self::validateFileCount($file) > 0) {
             self::validateFileTransformSingleToMultiple($file);
 
-            $rule = (is_array($rule)) ? array_map('trim', $rule) : trim($rule);
+            $rule = (is_array($rule)) ? array_map(fn($value) => trim(strval($value)), $rule) : trim($rule);
+            if (!empty($file['name']) && is_array($file['name'])) {
+                foreach ($file['name'] as $fileName) {
+                    $ext = explode('.', strval($fileName));
 
-            foreach ($file['name'] as $fileName) {
-                $ext = explode('.', $fileName);
+                    $messageMimeType = 'O arquivo ' . strval($fileName) . ', contém uma extensão inválida!';
+                    $messageMimeType = (!empty($message)) ? $message : $messageMimeType;
 
-                $messageMimeType = 'O arquivo ' . $fileName . ', contém uma extensão inválida!';
-                $messageMimeType = (!empty($message)) ? $message : $messageMimeType;
+                    if (is_string($rule) && (strtolower(end($ext)) != strtolower($rule))) {
+                        array_push($arrayFileError, $messageMimeType);
+                        continue;
+                    }
 
-                if (is_string($rule) && (strtolower(end($ext)) != strtolower($rule))) {
-                    array_push($arrayFileError, $messageMimeType);
-                    continue;
-                }
-
-                if (is_array($rule) && (!in_array(end($ext), $rule))) {
-                    array_push($arrayFileError, $messageMimeType);
+                    if (is_array($rule) && (!in_array(end($ext), $rule))) {
+                        array_push($arrayFileError, $messageMimeType);
+                    }
                 }
             }
         }
